@@ -1,0 +1,321 @@
+{
+  "generated": "2026-12-14T01:58:20+0800",
+  "base": "https://www.newpenghiang.com",
+  "assets": [
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/logo-red-CjKEmOY6.png",
+      "local": "assets/brand/logo-red.png",
+      "ok": true,
+      "bytes": 8959,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/logo-D43vgg1L.png",
+      "local": "assets/brand/logo-dark.png",
+      "ok": true,
+      "bytes": 5926,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/hero-HVbpRMPS.webp",
+      "local": "assets/brand/hero-bakkwa.webp",
+      "ok": true,
+      "bytes": 372684,
+      "note": "ctype=image/webp"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/copy-bg-86kDjYLV.png",
+      "local": "assets/brand/craft-bg.png",
+      "ok": true,
+      "bytes": 365260,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/copy-bg-mob-TMOVph_8.png",
+      "local": "assets/brand/craft-bg-mobile.png",
+      "ok": true,
+      "bytes": 86179,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/NPH-Wer-banner-with-text-and-CTA.webp",
+      "local": "assets/brand/banner-shop.webp",
+      "ok": true,
+      "bytes": 120284,
+      "note": "ctype=image/webp"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/cropped-logo-red-192x192.png",
+      "local": "assets/brand/logo-mark.png",
+      "ok": true,
+      "bytes": 10877,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/foodpanda-DD8ALYBS.png",
+      "local": "assets/partners/foodpanda.png",
+      "ok": true,
+      "bytes": 4205,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/grab-jwLh5tjr.png",
+      "local": "assets/partners/grab.png",
+      "ok": true,
+      "bytes": 2783,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/fairprice-CnQivUPS.png",
+      "local": "assets/partners/fairprice.png",
+      "ok": true,
+      "bytes": 3570,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/tiktok-shop-BOtuQOLC.png",
+      "local": "assets/partners/tiktok-shop.png",
+      "ok": true,
+      "bytes": 3967,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/lazada-B47uNTvM.png",
+      "local": "assets/partners/lazada.png",
+      "ok": true,
+      "bytes": 3253,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/themes/new-peng-hiang/public/build/assets/shopee-DmXAsYZN.png",
+      "local": "assets/partners/shopee.png",
+      "ok": true,
+      "bytes": 4012,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/NPH-11-CNY.png",
+      "local": "assets/products/bundle-fortune-blossom.png",
+      "ok": true,
+      "bytes": 2536295,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/Bundle-2-Jan-1-1.png",
+      "local": "assets/products/bundle-abundant-blessings.png",
+      "ok": true,
+      "bytes": 1634803,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/NPH-11-CNY-2.png",
+      "local": "assets/products/bundle-golden-prosperity.png",
+      "ok": true,
+      "bytes": 2705857,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/Bundle-1-Jan.webp",
+      "local": "assets/products/banner-fortune-blossom.webp",
+      "ok": true,
+      "bytes": 95542,
+      "note": "ctype=image/webp"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2026/01/Bundle-2-Jan.png",
+      "local": "assets/products/banner-imperial-treasures.png",
+      "ok": true,
+      "bytes": 629035,
+      "note": "ctype=image/png"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2026/01/Bundle-3-Jan.webp",
+      "local": "assets/products/banner-golden-prosperity.webp",
+      "ok": true,
+      "bytes": 39652,
+      "note": "ctype=image/webp"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/CRUNCHY-ROLL-BUNDLE.jpg",
+      "local": "assets/products/bundle-crunchy-roll.jpg",
+      "ok": true,
+      "bytes": 271750,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/FLOSS-BUNDLE.jpg",
+      "local": "assets/products/bundle-floss.jpg",
+      "ok": true,
+      "bytes": 278949,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/TOURIST-BUNDLE.jpg",
+      "local": "assets/products/bundle-lion-city.jpg",
+      "ok": true,
+      "bytes": 428439,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7307292.jpg",
+      "local": "assets/products/bakkwa-bites-bundle.jpg",
+      "ok": true,
+      "bytes": 62067,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7306972.jpg",
+      "local": "assets/products/bakkwa-tender-500g.jpg",
+      "ok": true,
+      "bytes": 99698,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7306998.jpg",
+      "local": "assets/products/bakkwa-sliced-500g.jpg",
+      "ok": true,
+      "bytes": 99172,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7307027.jpg",
+      "local": "assets/products/bakkwa-pineapple-500g.jpg",
+      "ok": true,
+      "bytes": 73426,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/BAK-KWA-BITES-500G.jpg",
+      "local": "assets/products/bakkwa-bites-500g.jpg",
+      "ok": true,
+      "bytes": 402716,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/BAK-KWA-BITES-500G-1.jpg",
+      "local": "assets/products/bakkwa-bites-chilli-500g.jpg",
+      "ok": true,
+      "bytes": 402716,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7307058.jpg",
+      "local": "assets/products/bakkwa-gold-coin-500g.jpg",
+      "ok": true,
+      "bytes": 70892,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7306986.jpg",
+      "local": "assets/products/bakkwa-duck-500g.jpg",
+      "ok": true,
+      "bytes": 99212,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7307043.jpg",
+      "local": "assets/products/bakkwa-bacon-500g.jpg",
+      "ok": true,
+      "bytes": 70346,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/Bak-Kwa-scaled.jpg",
+      "local": "assets/products/lion-city-gold-coin-80g.jpg",
+      "ok": true,
+      "bytes": 666166,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/Floss-Rolls-scaled.jpg",
+      "local": "assets/products/lion-city-floss-roll-80g.jpg",
+      "ok": true,
+      "bytes": 598339,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/Prawn-Rolls-scaled.jpg",
+      "local": "assets/products/lion-city-prawn-roll-80g.jpg",
+      "ok": true,
+      "bytes": 595139,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/PORK-FLOSS-100G-1.jpg",
+      "local": "assets/products/pork-floss-crispy-100g.jpg",
+      "ok": true,
+      "bytes": 271302,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/PORK-FLOSS-250G.jpg",
+      "local": "assets/products/pork-floss-crispy-250g.jpg",
+      "ok": true,
+      "bytes": 311384,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/SESAME-SEAWEED-PORK-FLOSS-500G.jpg",
+      "local": "assets/products/pork-floss-sesame-seaweed-500g.jpg",
+      "ok": true,
+      "bytes": 279020,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/TRADITIONAL-PORK-FLOSS-500G-1.jpg",
+      "local": "assets/products/pork-floss-traditional-500g.jpg",
+      "ok": true,
+      "bytes": 288654,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/PRAWN-ROLL-400G.jpg",
+      "local": "assets/products/prawn-rolls-400g.jpg",
+      "ok": true,
+      "bytes": 250764,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/FLOSS-ROLL-400G-1.jpg",
+      "local": "assets/products/floss-rolls-400g.jpg",
+      "ok": true,
+      "bytes": 296642,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/MINI-PRAWN-ROLLS.jpg",
+      "local": "assets/products/prawn-rolls-jar-160g.jpg",
+      "ok": true,
+      "bytes": 231197,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/MINI-FLOSS-ROLLS.jpg",
+      "local": "assets/products/floss-rolls-jar-160g.jpg",
+      "ok": true,
+      "bytes": 235064,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/A7307065.jpg",
+      "local": "assets/products/sausage-xo-500g.jpg",
+      "ok": true,
+      "bytes": 53201,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/11/New-Peng-Hiang65-edited.jpg",
+      "local": "assets/products/sausage-standard-160g.jpg",
+      "ok": true,
+      "bytes": 5921,
+      "note": "ctype=image/jpeg"
+    },
+    {
+      "source": "https://www.newpenghiang.com/wp-content/uploads/2025/12/FROZEN-BAKKWA.jpg",
+      "local": "assets/products/bakkwa-frozen-1kg.jpg",
+      "ok": true,
+      "bytes": 412830,
+      "note": "ctype=image/jpeg"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+# Progress — New Peng Hiang Neo-Heritage Rebuild
+
+> Living checklist aligned with `plan.md`. Update as tasks finish. Last updated: 2026-12-14 (Round 1).
+
+## M0 — Documentation (execute first)
+- [x] `plan.md` — architecture, components, asset pipeline, cart state, animation, responsive milestones
+- [x] `progress.md` — this file
+- [x] `decision.md` — key decisions + rationale + trade-offs
+
+## M1 — Local Asset Pipeline (offline-first)
+- [x] Crawl homepage + product pages; extract all image URLs (also queried WooCommerce Store API v1 for 71 products + real SGD prices)
+- [x] Write `tools/fetch_assets.py` (retries, UA, extension inference, size validation, manifest)
+- [x] Download brand assets → `assets/brand/` (2 logos, hero webp, 2 craft backgrounds, shop banner, logo mark)
+- [x] Download product images → `assets/products/` (24 files: bak kwa, floss, rolls, CNY bundles, frozen, sausages)
+- [x] Download partner icons → `assets/partners/` (Foodpanda, Grab, FairPrice, TikTok Shop, Lazada, Shopee)
+- [x] Verify every downloaded file is a valid image — 45/45 pass magic-byte check (PNG/JPEG/WebP signatures), dimensions spot-checked
+- [x] Record source→local mapping in `assets/manifest.json` (written by script)
+- Content scraped for accuracy: address `15 Woodlands Loop #03-35/36 Singapore 738322`, `+65 6753 7707`, `inquiry@newpenghiang.com`, real FAQ question set, real product prices
+
+## M2 — Design System & Scaffolding
+- [x] `css/tokens.css` — palette, type scale, spacing, glow/glass recipes
+- [x] `css/base.css` — reset, typography, surfaces, reduced-motion
+- [x] `index.html` — semantic skeleton, all 9 sections + drawer + modal (+ JSON-LD Organization, local favicon)
+
+## M3 — Layout Sections
+- [x] Floating crimson glass nav (sticky pill, SGD badge, live cart count, mobile burger menu, scroll-spy active links)
+- [x] Hero (crimson→garnet gradient, ember canvas, hero webp in glass frame, dual CTAs, EST.1984 seal, live chip)
+- [x] Partner marquee strip (6 deduplicated partners, monochrome glass, seamless -50% loop, hover pause)
+- [x] Gift bundle showcase (4 sets, flavor-profile selector, preview sheen, add-to-cart with composite ids)
+- [x] Best-selling product grid (12 items, 4→3→2→1 col, bilingual, weight tags, SGD, Quick Add +, quick-view)
+- [x] Heritage timeline (4 stages, scroll progress rail, active-stage glow)
+- [x] Social proof review carousel (6 verified reviews, arrows/dots/drag)
+- [x] Corporate gifting banner (metallic red-gold, mailto + tel CTAs, perks tags)
+- [x] Futuristic crimson footer (Woodlands Loop address, phone, email, 6 marketplace badges)
+- [x] FAQ accordion (6 real questions from source site) — bonus, makes nav FAQ link functional
+
+## M4 — Interactive Components (JS)
+- [x] Scroll-reveal (IntersectionObserver, staggered delays)
+- [x] Ember particle canvas (rAF, DPR-aware, pauses off-screen/hidden-tab, reduced-motion aware)
+- [x] 3D card tilt on hover (pointermove, rAF-throttled, hover-devices only)
+- [x] Cart drawer (slide-out, qty steppers, remove w/ animation, SGD subtotal, empty state)
+- [x] Cart persistence (localStorage `nph_cart_v1`, try/catch memory fallback) + pub/sub badge sync w/ pop animation
+- [x] Quick-view modal (image, bilingual info, price, add-to-cart)
+- [x] Bundle flavor selector state (composite cart ids `bundle::flavor`)
+- [x] Timeline scroll progress (rail fill + stage activation)
+- [x] Review carousel (prev/next/dots, pointer drag, resize-aware)
+- [x] Image `onerror` → inline SVG monogram fallback wiring (all imgs)
+- [x] Toast notifications for add-to-cart / checkout demo
+
+## M5 — Responsive & Offline Verification
+- [x] Mobile (<640), tablet (≥640), desktop (≥1024), wide (≥1440) CSS breakpoints implemented
+- [x] `tools/verify_offline.py`: greps runtime files for external http(s) refs → **0 found**
+- [x] Scripted check: **33/33** `./assets/...` references resolve to real local files
+- [x] `node --check` passes on all 4 JS files
+- [x] Headless Chrome render test via `http://localhost:8123` → 12 product cards, 4 bundle options, 6 reviews, 6 FAQs, 4 timeline stages, 12 marquee imgs all rendered; **zero console errors**
+- [x] Headless Chrome render test via `file://` → identical DOM, clean console
+- [x] `README.md` with run instructions + offline guarantees
+
+## M6 — Finalization
+- [x] `decision.md` status section finalized
+- [x] `preview-desktop.png` captured (headless render evidence)
+- [x] Objective verified complete
