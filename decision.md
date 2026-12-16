@@ -128,8 +128,27 @@
   body's `overflow-x: hidden` preserves the previous behaviour there. Longest CTAs wrap to two lines
   on phones — a standard mobile pattern, and safer than font-metric-dependent one-line fit.
 
-## Status (Round 2.1 — 2026-12-16)
-- **COMPLETE.** All milestones M0–M7 (incl. Round 2.1) in `progress.md` are done.
+## D15 — Size the JS-injected plus icon explicitly (Round 2.2, 2026-12-16)
+- **Decision:** Add `width="16" height="16"` attributes to the `PLUS_ICON` SVG constant in
+  `js/main.js` (used by the bundle "Add Gift Box to Cart" button, the quick-view modal "Add to
+  Cart" button, and the product Quick Add). No new CSS rule.
+- **Rationale:** User reported the "Add Gift Box to Cart" button was enlarged on small screens.
+  CDP measurement found the root cause: `PLUS_ICON` was the only inline icon in the codebase with
+  no intrinsic size (every other icon carries width/height attributes or a CSS sizing rule, e.g.
+  `.p-add svg`, `.toast svg`; the hero/checkout `.btn` icons are inline 16×16). An unsized
+  `<svg>` in the `inline-flex` button has no deterministic box — Chrome resolved it to **0×0** at
+  ≥640px (icon invisible on desktop) and to a **79.6×79.6** square at ≤639px, where the Round 2.1
+  `.btn` wrap rule (`white-space: normal; max-width: 100%`) changes the flex sizing context. That
+  80px icon doubled the button height (50.9px → 105.4px) on phones. The Round 2.1 rule did not
+  create the bug, it only changed how the unsized icon resolved. Post-fix the button measures an
+  identical 228.2×50.9 with a 16×16 icon at 360/375/414/639/640/768/1024/1440px.
+- **Trade-offs:** Fixed 16px icon (attribute) rather than a `.btn svg` CSS rule — matches the
+  existing convention for `.btn` icons and keeps `.p-add`'s 15px CSS override intact (CSS beats
+  presentation attributes). An unsized SVG remains a latent trap if future icons forget
+  width/height; the inline comment on `PLUS_ICON` documents the failure mode.
+
+## Status (Round 2.2 — 2026-12-16)
+- **COMPLETE.** All milestones M0–M7 (incl. Rounds 2.1–2.2) in `progress.md` are done.
 - Round 1 build held: single-page vanilla stack, 45 local assets, 0 external runtime references.
 - Round 2: brighter crimson palette shipped across tokens/components/placeholder SVG; mobile nav
   overflow fixed and verified by measurement (343/343px at 375px); offline audit re-run clean
@@ -138,3 +157,7 @@
 - Round 2.1: DevTools mobile-mode width-stretch root-caused via CDP emulation (decorative orb
   overflow → ICB stretch) and fixed with a root `overflow-x: clip` + narrow-screen button wrapping;
   verified at 360/375/768px; `preview-mobile.png` recaptured at true 375px (retina).
+- Round 2.2: "Add Gift Box to Cart" enlargement root-caused to the unsized `PLUS_ICON` SVG
+  (0×0 at ≥640px, 79.6×79.6 at ≤639px → 105px-tall button on phones); fixed with explicit 16×16
+  attributes; button now measures an identical 228.2×50.9 at every width 360→1440px; offline audit
+  re-run clean (33/33 refs, `node --check` 4/4). See D15.

@@ -97,3 +97,15 @@
 - [x] Verified post-fix at 375px: `innerWidth`=375, `docScroll`=375, nav pill 349px fits, no
       unclipped overflow; also clean at 360px (tightest common phone) and 768px (tablet, wordmark nav)
 - [x] `preview-mobile.png` recaptured at true 375px (retina 750×1624)
+
+### Round 2.2 — gift-box button scaling fix (2026-12-16)
+- [x] User report: "Add Gift Box to Cart" button enlarged on smaller screens — make it scale naturally
+- [x] Root cause found via CDP probe (360–1440px): `PLUS_ICON` SVG (js/main.js) had no width/height
+      and no CSS sizing rule — the only unsized icon in the codebase. Chrome resolved it to 0×0 at
+      ≥640px (icon invisible) and to a 79.6×79.6 square at ≤639px, where the Round 2.1 `.btn` wrap
+      rule changes the flex sizing context; the 80px icon doubled the button to 105.4px tall
+- [x] Fix — explicit `width="16" height="16"` attributes on `PLUS_ICON`, matching the codebase
+      convention for `.btn` icons (hero CTA, checkout); `.p-add` keeps its 15px CSS override
+- [x] Verified post-fix at 360/375/414/639/640/768/1024/1440px: button identical 228.2×50.9 with
+      16×16 icon at every width; no overflow (228.2px button fits the 287.6px buy row at 360px);
+      `node --check` clean; offline audit 0 external refs / 33/33 assets resolve
