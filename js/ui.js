@@ -19,7 +19,7 @@ NPH.ui = (function () {
       '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">' +
         '<defs>' +
           '<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-            '<stop offset="0" stop-color="#3A0A12"/><stop offset="0.55" stop-color="#2B070D"/><stop offset="1" stop-color="#1F0509"/>' +
+            '<stop offset="0" stop-color="#C21732"/><stop offset="0.55" stop-color="#A51229"/><stop offset="1" stop-color="#8E0E21"/>' +
           "</linearGradient>" +
           '<radialGradient id="r" cx="0.7" cy="0.2" r="0.9">' +
             '<stop offset="0" stop-color="#C8102E" stop-opacity="0.5"/><stop offset="1" stop-color="#C8102E" stop-opacity="0"/>' +
@@ -256,7 +256,7 @@ NPH.ui = (function () {
     function perView() {
       var w = window.innerWidth;
       if (w < 640) return 1;
-      if (w < 1200) return 2;
+      if (w <= 1200) return 2;   // matches CSS max-width:1200px breakpoint exactly
       return 3;
     }
     function maxIndex() { return Math.max(0, cards - perView()); }

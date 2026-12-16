@@ -1,6 +1,6 @@
 # Progress — New Peng Hiang Neo-Heritage Rebuild
 
-> Living checklist aligned with `plan.md`. Update as tasks finish. Last updated: 2026-12-14 (Round 1).
+> Living checklist aligned with `plan.md`. Update as tasks finish. Last updated: 2026-12-15 (Round 2).
 
 ## M0 — Documentation (execute first)
 - [x] `plan.md` — architecture, components, asset pipeline, cart state, animation, responsive milestones
@@ -60,3 +60,25 @@
 - [x] `decision.md` status section finalized
 - [x] `preview-desktop.png` captured (headless render evidence)
 - [x] Objective verified complete
+
+## M7 — Round 2: Brighter Palette & Mobile Polish (2026-12-15)
+- [x] Canvas palette brightened in `css/tokens.css` — `--velvet-1 #8E0E21`, `--velvet-2 #A51229`,
+      `--velvet-3 #BC1631`, glass `rgba(142,14,33,.55)` / `rgba(124,11,28,.80)`, brighter
+      `--grad-hero` and `--grad-metal`; brand red / scarlet / gold / alabaster untouched
+- [x] Hardcoded dark surfaces re-tuned in `css/components.css` — heritage seal, partner strip,
+      pressed bundle option, footer (`#700A1A` base), cart drawer/foot, quick-view modal,
+      drawer + modal scrims (warm crimson-black), craft section glow
+- [x] Ambient backdrop moved to fixed `body::before` layer in `css/base.css` — replaces
+      `background-attachment: fixed` (mobile-unreliable); solid `body` colour guards overscroll
+- [x] Legibility — new `--on-gold` token for text on gold surfaces (primary button, cart count,
+      gold badges, ribbon, active stage node, review avatar); eyebrows → `--gold-bright`
+- [x] `index.html` — `theme-color` → `#A51229`; bundle glow orb brightened for the lighter canvas
+- [x] `js/ui.js` — SVG fallback placeholder re-colored to bright palette; carousel `perView()`
+      boundary aligned with CSS (`w <= 1200` → 2 per view)
+- [x] **Mobile nav overflow fixed** — wordmark hidden ≤639px (emblem-only nav); headless probe
+      confirms pill content 343/343px at 375px width (was 426/343 → 83px overflow)
+- [x] `vh` fallbacks added before `100svh` (hero) and `100dvh` (cart drawer)
+- [x] Re-verified — `node --check` clean (4/4), `tools/verify_offline.py`: 0 external refs,
+      33/33 local assets resolve; headless render probe: 12 product cards, bright tokens applied,
+      fixed ambient layer active, zero errors
+- [x] Evidence — `preview-mobile.png` captured (new); `preview-desktop.png` refreshed to new theme

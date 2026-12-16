@@ -1,14 +1,18 @@
 # Plan — New Peng Hiang "Neo-Heritage" Rebuild
 
-> Living document. Owner: lead agent. Last updated: 2026-12-14 (Round 1).
+> Living document. Owner: lead agent. Last updated: 2026-12-15 (Round 2).
 
 ## 1. Vision
 
 A luminous, futuristic e-commerce single-page experience for **New Peng Hiang** (est. 1984, Singapore),
 translating the brand's Imperial Red heritage into an "Imperial Red & Cyber-Craft" design language:
-deep crimson velvet canvases, frosted crimson-tinted glass, radiant scarlet glow accents, and brushed
+bright imperial-crimson canvases, frosted crimson-tinted glass, radiant scarlet glow accents, and brushed
 champagne-gold heritage details. The site must be **100% offline-capable** — every asset local, zero
 external requests.
+
+> **Round 2 (2026-12-15):** the original near-black "Deep Crimson Velvet" canvases read dark and gloomy
+> in review; all canvas surfaces were brightened to luminous crimson while keeping the brand red,
+> scarlet and gold accents. See section 9 and `decision.md` D12/D13.
 
 ## 2. Frontend Architecture
 
@@ -86,10 +90,14 @@ website/
 
 | Milestone | Breakpoint | Targets |
 |---|---|---|
-| M1 Mobile-first base | <640px | 1-col grid, stacked nav drawer, full-width cards |
+| M1 Mobile-first base | <640px | 1-col grid, stacked nav drawer, full-width cards; **nav collapses to emblem-only** (Round 2 — pill content measured 426px vs 343px available at 375px) |
 | M2 Tablet | ≥640px | 2-col product grid, nav links inline |
 | M3 Desktop | ≥1024px | 3-col grid, sticky pill nav, hero split layout |
 | M4 Wide | ≥1440px | 4-col grid, max-width 1360px shell, larger hero |
+
+Round 2 mobile hardening: ambient backdrop lives on a fixed `body::before` layer instead of
+`background-attachment: fixed` (unreliable on iOS/Android); `vh` fallbacks precede `svh`/`dvh`;
+review-carousel slide count matches the CSS 640px/1200px breakpoints exactly.
 
 ## 8. Offline Verification Checklist
 
@@ -97,3 +105,25 @@ website/
 - [ ] Every `./assets/...` reference resolves to a real local file (scripted check).
 - [ ] Open via `file://` and via local static server; confirm rendering + interactions.
 - [ ] `progress.md` and `decision.md` updated with final status.
+
+## 9. Round 2 Revision — Brighter Palette & Mobile Polish (2026-12-15)
+
+Post-delivery review feedback: the near-black "Deep Crimson Velvet" canvases (`#1F0509` / `#2B070D`)
+made the site read dark and gloomy, and the floating nav pill overflowed on phone widths
+(measured 426px of content inside a 343px pill at a 375px viewport).
+
+- **Palette:** canvas tokens brightened to luminous crimson — `--velvet-1 #8E0E21`,
+  `--velvet-2 #A51229`, `--velvet-3 #BC1631`; glass tints, hero/metal gradients, footer, cart
+  drawer, quick-view modal and scrims re-tuned to match. Brand red `#C8102E`, scarlet `#FF2A4B`,
+  champagne gold `#D4AF37` and the alabaster shop surface are unchanged. See `decision.md` D12.
+- **Legibility:** new `--on-gold` token (`#2B060D`) keeps button/badge text on gold surfaces
+  high-contrast; eyebrows switch to `--gold-bright` so small caps hold AA contrast on the
+  lighter canvas; SVG image fallbacks re-colored to the bright palette.
+- **Mobile:** ambient backdrop moved from `background-attachment: fixed` to a fixed
+  `body::before` layer (reliable and jank-free on iOS/Android, solid `body` colour prevents
+  overscroll flashes); nav wordmark hidden ≤639px so the glass pill always fits; `vh`
+  fallbacks added before `svh`/`dvh`; review-carousel `perView()` boundary aligned with the
+  CSS 1200px breakpoint; `theme-color` meta updated. See `decision.md` D13.
+- **Re-verification:** `node --check` clean on all JS, offline audit 0 external refs / 33/33
+  assets resolve, headless Chrome probe confirms nav fits (343/343) and bright tokens apply;
+  `preview-mobile.png` captured and `preview-desktop.png` refreshed.

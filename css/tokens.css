@@ -1,23 +1,27 @@
 /* ============================================================
    tokens.css — "Imperial Red & Cyber-Craft" design tokens
    New Peng Hiang Neo-Heritage rebuild
+   Round 2 revision: canvases brightened from near-black crimson
+   velvet to luminous imperial crimson (user feedback: the dark
+   canvas read as gloomy). Brand red / scarlet / gold untouched.
    ============================================================ */
 
 :root {
   /* ---- Core palette (per brief) ---- */
   --red:            #C8102E;   /* Signature Imperial Red          */
   --red-deep:       #9E0C24;   /* Pressed / active states         */
-  --velvet-1:       #1F0509;   /* Deep Crimson Velvet — canvas A  */
-  --velvet-2:       #2B070D;   /* Deep Crimson Velvet — canvas B  */
-  --velvet-3:       #3A0A12;   /* Raised velvet surfaces          */
-  --glass:          rgba(43, 7, 13, 0.65);   /* Crimson-tinted glass */
-  --glass-strong:   rgba(43, 7, 13, 0.82);
+  --velvet-1:       #8E0E21;   /* Luminous Crimson — canvas A     */
+  --velvet-2:       #A51229;   /* Imperial Crimson — canvas B     */
+  --velvet-3:       #BC1631;   /* Raised crimson surfaces         */
+  --glass:          rgba(142, 14, 33, 0.55);   /* Crimson-tinted glass */
+  --glass-strong:   rgba(124, 11, 28, 0.80);
   --alabaster:      #FAF7F5;   /* Warm Alabaster showcase surface */
   --scarlet:        #FF2A4B;   /* Radiant Scarlet Glow accent     */
   --scarlet-soft:   rgba(255, 42, 75, 0.55);
   --gold:           #D4AF37;   /* Brushed Champagne Gold          */
   --gold-soft:      rgba(212, 175, 55, 0.5);
   --gold-bright:    #F0D77B;
+  --on-gold:        #2B060D;   /* Deep maroon text on gold surfaces */
   --ink:            #1A1415;   /* Deep Charcoal text (light bg)   */
   --ink-soft:       rgba(26, 20, 21, 0.68);
   --paper:          #FFFFFF;   /* Off-white text on dark surfaces */
@@ -34,10 +38,10 @@
   --hairline-gold:  rgba(212, 175, 55, 0.4);
 
   /* ---- Gradients ---- */
-  --grad-hero: radial-gradient(120% 90% at 70% 8%, #58101F 0%, #3A0A12 34%, var(--velvet-2) 62%, var(--velvet-1) 100%);
+  --grad-hero: radial-gradient(120% 90% at 70% 8%, #E23A50 0%, #C21732 30%, var(--velvet-2) 58%, var(--velvet-1) 100%);
   --grad-ember: radial-gradient(closest-side, rgba(255, 42, 75, 0.9), rgba(255, 42, 75, 0) 72%);
   --grad-gold-red: linear-gradient(120deg, var(--gold) 0%, #E8C86A 28%, var(--red) 68%, var(--red-deep) 100%);
-  --grad-metal: linear-gradient(115deg, #7A0A1C 0%, var(--red) 30%, #E23A50 52%, var(--red) 70%, #8E0D20 100%);
+  --grad-metal: linear-gradient(115deg, #8E0D20 0%, var(--red) 30%, #E23A50 52%, var(--red) 70%, #9D0F24 100%);
   --grad-sheen: linear-gradient(100deg, transparent 32%, rgba(255, 255, 255, 0.16) 46%, rgba(255, 236, 179, 0.22) 50%, rgba(255, 255, 255, 0.16) 54%, transparent 68%);
 
   /* ---- Glow recipes ---- */

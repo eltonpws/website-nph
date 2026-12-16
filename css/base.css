@@ -17,13 +17,27 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   color: var(--paper-soft);
-  background:
-    radial-gradient(90% 55% at 85% -5%, rgba(200, 16, 46, 0.28) 0%, transparent 60%),
-    radial-gradient(70% 45% at 8% 12%, rgba(255, 42, 75, 0.12) 0%, transparent 55%),
-    linear-gradient(180deg, var(--velvet-1) 0%, var(--velvet-2) 100%);
-  background-attachment: fixed;
+  /* Solid base colour; the ambient gradient lives on body::before because
+     background-attachment: fixed is unreliable/janky on mobile browsers
+     (iOS Safari, Android Chrome) — Round 2 mobile fix. */
+  background-color: var(--velvet-1);
   min-height: 100vh;
   overflow-x: hidden;
+}
+
+/* Fixed ambient backdrop: luminous crimson wash + warm scarlet glows.
+   The fixed pseudo-element paints reliably on every screen size and keeps
+   the same ambient look without attachment-related repaint artifacts. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 55% at 85% -5%, rgba(255, 74, 97, 0.35) 0%, transparent 60%),
+    radial-gradient(70% 45% at 8% 12%, rgba(255, 42, 75, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, var(--velvet-2) 0%, var(--velvet-1) 60%, #7E0C1F 100%);
 }
 
 body.no-scroll { overflow: hidden; }
@@ -64,7 +78,7 @@ h1, h2, h3, h4 {
   font-weight: 700;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-bright);   /* brighter gold keeps AA contrast on the lighter crimson canvas */
 }
 .eyebrow::before {
   content: "";
@@ -142,7 +156,7 @@ h1, h2, h3, h4 {
 .btn:active { transform: scale(0.97); }
 
 .btn-primary {
-  color: var(--velvet-1);
+  color: var(--on-gold);
   background: var(--grad-gold-red);
   background-size: 160% 100%;
   box-shadow: var(--glow-cta);

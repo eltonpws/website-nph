@@ -1,6 +1,6 @@
 # Decisions — New Peng Hiang Neo-Heritage Rebuild
 
-> Living decision log. Each entry: Decision → Rationale → Trade-offs. Last updated: 2026-12-14 (Round 1).
+> Living decision log. Each entry: Decision → Rationale → Trade-offs. Last updated: 2026-12-15 (Round 2).
 
 ## D1 — Single-page, vanilla stack (no framework, no build step)
 - **Decision:** Hand-authored semantic HTML5 + modern CSS + vanilla JS. No React/Vue/Tailwind build.
@@ -77,9 +77,45 @@
   DOM + reference auditing was chosen as the more reliable evidence channel. A single hero screenshot
   (`preview-desktop.png`) is kept as visual evidence.
 
-## Status (finalized 2026-12-14)
-- **COMPLETE.** All milestones M0–M6 in `progress.md` are done.
-- Build: single-page vanilla stack, 45 local assets (all magic-byte verified), 33/33 local refs resolve,
-  0 external runtime references, JS syntax clean, headless render verified via `http://` and `file://`
-  with zero console errors.
-- No late architectural changes were required; D1–D10 held through implementation.
+## D12 — Brighter crimson canvases (Round 2, user-driven palette revision)
+- **Decision:** Replace the near-black "Deep Crimson Velvet" canvases with luminous imperial crimson:
+  `--velvet-1 #8E0E21`, `--velvet-2 #A51229`, `--velvet-3 #BC1631`, glass tints
+  `rgba(142,14,33,.55)` / `rgba(124,11,28,.80)`, and brighter `--grad-hero` / `--grad-metal`.
+  Footer base lifted from `#120306` to `#700A1A`; scrims warmed to `rgba(56,5,15,…)`. Brand red
+  `#C8102E`, scarlet `#FF2A4B`, champagne gold `#D4AF37` and the alabaster shop surface are unchanged.
+- **Rationale:** Review feedback: the original `#1F0509`/`#2B070D` canvases (≈2% luminance) made the
+  site read dark and gloomy. Brighter canvases keep the "Imperial Red" identity while letting the
+  frosted-glass and gold layers glow against a genuinely red surface. Off-white body text holds
+  ≈5.5–6.5:1 contrast on the new canvases.
+- **Trade-offs:** Deviates from the brief's exact canvas hexes (`#1F0509`/`#2B070D`) — explicitly
+  requested by the owner. Gold accents lose some contrast on a lighter canvas, so small-caps
+  eyebrows move to `--gold-bright` (≈5:1) and text on gold surfaces gets a dedicated `--on-gold`
+  (`#2B060D`) token instead of reusing a canvas token. SVG image fallbacks re-colored to match.
+  `theme-color` meta updated to `#A51229` so mobile browser chrome matches.
+
+## D13 — Mobile rendering & nav fixes (Round 2)
+- **Decision:**
+  1. Ambient backdrop moved from `body { background-attachment: fixed }` to a fixed `body::before`
+     layer (z-index -1, pointer-events none) over a solid `body` background-color.
+  2. Nav wordmark hidden ≤639px (emblem-only logo); logo img trimmed to 40px at that breakpoint.
+  3. `min-height: 100vh` fallback added before `100svh` (hero); `height: 100vh` before `100dvh`
+     (cart drawer).
+  4. Review carousel `perView()` uses `w <= 1200` so slide math matches the CSS `max-width: 1200px`
+     breakpoint exactly (previously mismatched at exactly 1200px: JS asked for 3/view, CSS showed 2).
+- **Rationale:** Measured, not guessed — a headless Chrome probe at a simulated 375px width showed
+  the nav pill needed 426px for logo+wordmark+actions inside a 343px pill (83px overflow), pushing
+  the cart button and burger outside the glass container. `background-attachment: fixed` is
+  unreliable and janky on iOS Safari / Android Chrome and can seam or stall on long mobile pages;
+  a fixed pseudo-element is the robust cross-device pattern and also fixes overscroll color on
+  rubber-band. The svh/dvh fallbacks protect older mobile browsers that drop those units entirely.
+- **Trade-offs:** The wordmark ("New Peng Hiang · Est. 1984") is hidden on phones — brand name
+  remains in the hero, footer and page title, and the emblem carries the nav. The fixed backdrop
+  adds one compositor layer (negligible; it replaces the attachment-based repaint cost).
+
+## Status (Round 2 — 2026-12-15)
+- **COMPLETE.** All milestones M0–M7 in `progress.md` are done.
+- Round 1 build held: single-page vanilla stack, 45 local assets, 0 external runtime references.
+- Round 2: brighter crimson palette shipped across tokens/components/placeholder SVG; mobile nav
+  overflow fixed and verified by measurement (343/343px at 375px); offline audit re-run clean
+  (33/33 refs, `node --check` 4/4); headless probe confirms bright tokens and fixed ambient layer
+  apply with zero errors. `preview-mobile.png` added; `preview-desktop.png` refreshed.

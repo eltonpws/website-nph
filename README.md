@@ -68,6 +68,9 @@ assets/partners/    Foodpanda, Grab, FairPrice, TikTok Shop, Lazada, Shopee
 - Slide-out cart drawer: quantity steppers, remove, SGD subtotal, `localStorage` persistence
 - Woodlands Loop address, +65 6753 7707, inquiry@newpenghiang.com in the footer
 - `prefers-reduced-motion` respected throughout; responsive 1→4 column layouts
+- Phone-tuned nav (emblem-only ≤640px so the glass pill always fits), mobile-safe fixed
+  ambient backdrop, and `svh`/`dvh` viewport fallbacks
+- Luminous crimson canvas palette (Round 2) with AA-contrast gold accents
 
 ## Credits
 
