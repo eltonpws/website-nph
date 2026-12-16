@@ -109,3 +109,15 @@
 - [x] Verified post-fix at 360/375/414/639/640/768/1024/1440px: button identical 228.2×50.9 with
       16×16 icon at every width; no overflow (228.2px button fits the 287.6px buy row at 360px);
       `node --check` clean; offline audit 0 external refs / 33/33 assets resolve
+
+### Round 2.3 — nav actions right-alignment on narrow screens (2026-12-16)
+- [x] User report: cart and menu (burger) buttons should align right on mobile/smaller views
+- [x] Root cause found via CDP probe: desktop right-alignment comes from `.nav-links`'
+      `margin-inline: auto`; the ≤1023px query hides the links, removing that auto margin — the
+      pill falls back to flex-start and the actions pack against the logo (gap to pill right
+      edge measured 94px @360, 109px @375, 291px @768, 526px @1023)
+- [x] Fix — `.nav-actions { margin-left: auto }` inside the existing `@media (max-width: 1023px)`
+      block (scoped to the exact breakpoint; desktop layout untouched)
+- [x] Verified post-fix: uniform 12.2px gap (pill right padding + border) at 360/375/639/768/
+      1023px; ≥1024px positions byte-identical to pre-fix; no overflow at 360px; offline audit
+      clean (0 external refs, 33/33 assets resolve)

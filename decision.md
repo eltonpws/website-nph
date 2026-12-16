@@ -147,8 +147,25 @@
   presentation attributes). An unsized SVG remains a latent trap if future icons forget
   width/height; the inline comment on `PLUS_ICON` documents the failure mode.
 
-## Status (Round 2.2 — 2026-12-16)
-- **COMPLETE.** All milestones M0–M7 (incl. Rounds 2.1–2.2) in `progress.md` are done.
+## D16 — Right-align nav actions when links are hidden (Round 2.3, 2026-12-16)
+- **Decision:** Add `.nav-actions { margin-left: auto; }` inside the existing
+  `@media (max-width: 1023px)` block in `css/components.css`.
+- **Rationale:** User reported the cart and menu buttons sit left of centre on mobile/smaller
+  views. Measured cause: on desktop the actions group is pushed right by `.nav-links`'
+  `margin-inline: auto`; the ≤1023px query hides the links (`display: none`), which removes
+  that auto margin, and the pill falls back to `justify-content: normal` (flex-start) — the
+  actions pack against the logo (measured gap to pill right edge: 94px @360, 109px @375,
+  291px @768, 526px @1023). `margin-left: auto` on `.nav-actions` restores right alignment at
+  exactly the breakpoint where the links disappear. Post-fix gap is a uniform 12.2px (the
+  pill's own right padding + border) at 360/375/639/768/1023px; ≥1024px positions are
+  byte-identical to before (rule is scoped to the media query).
+- **Trade-offs:** Chosen over `justify-content: space-between` on `.nav-pill` (which would
+  also work, since auto margins absorb free space before justify-content on desktop) because
+  the explicit margin is scoped to the exact breakpoint and has zero blast radius on the
+  desktop layout.
+
+## Status (Round 2.3 — 2026-12-16)
+- **COMPLETE.** All milestones M0–M7 (incl. Rounds 2.1–2.3) in `progress.md` are done.
 - Round 1 build held: single-page vanilla stack, 45 local assets, 0 external runtime references.
 - Round 2: brighter crimson palette shipped across tokens/components/placeholder SVG; mobile nav
   overflow fixed and verified by measurement (343/343px at 375px); offline audit re-run clean
@@ -161,3 +178,7 @@
   (0×0 at ≥640px, 79.6×79.6 at ≤639px → 105px-tall button on phones); fixed with explicit 16×16
   attributes; button now measures an identical 228.2×50.9 at every width 360→1440px; offline audit
   re-run clean (33/33 refs, `node --check` 4/4). See D15.
+- Round 2.3: nav cart + burger buttons right-aligned ≤1023px — the desktop right-push came from
+  `.nav-links`' `margin-inline: auto`, which vanishes when the links are `display: none`; restored
+  with `.nav-actions { margin-left: auto }` scoped to the breakpoint. Verified uniform 12.2px edge
+  gap at 360→1023px, desktop pixel-identical. See D16.
