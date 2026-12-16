@@ -1,6 +1,6 @@
 # Progress — New Peng Hiang Neo-Heritage Rebuild
 
-> Living checklist aligned with `plan.md`. Update as tasks finish. Last updated: 2026-12-15 (Round 2).
+> Living checklist aligned with `plan.md`. Update as tasks finish. Last updated: 2026-12-16 (Round 2.1).
 
 ## M0 — Documentation (execute first)
 - [x] `plan.md` — architecture, components, asset pipeline, cart state, animation, responsive milestones
@@ -82,3 +82,18 @@
       33/33 local assets resolve; headless render probe: 12 product cards, bright tokens applied,
       fixed ambient layer active, zero errors
 - [x] Evidence — `preview-mobile.png` captured (new); `preview-desktop.png` refreshed to new theme
+
+### Round 2.1 — mobile viewport-width fix (2026-12-16)
+- [x] User report (DevTools mobile mode): "main page content doesn't scale to fit page width"
+- [x] Root cause found via CDP probe at true 375×812 emulation (touch + dpr 2): the decorative
+      `.glow-orb` (`right:-140px`) was the only unclipped page-level horizontal overflow, stretching
+      document scroll width to 515px; mobile emulation stretched the layout viewport/ICB to match
+      (measured `innerWidth` 515 vs `clientWidth` 375), pushing the fixed nav pill (~489px) ~127px
+      off the right screen edge
+- [x] Fix — `overflow-x: clip` on `html` (root hard-clip; body's `overflow-x: hidden` remains as
+      fallback for pre-2022 browsers)
+- [x] Fix — button labels wrap ≤639px (`white-space: normal; max-width: 100%`): corporate mailto CTA
+      measured 354px vs 343px shell (OVER+28) → 277px after wrap; `.modal-actions` now wraps
+- [x] Verified post-fix at 375px: `innerWidth`=375, `docScroll`=375, nav pill 349px fits, no
+      unclipped overflow; also clean at 360px (tightest common phone) and 768px (tablet, wordmark nav)
+- [x] `preview-mobile.png` recaptured at true 375px (retina 750×1624)

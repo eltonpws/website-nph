@@ -1,6 +1,6 @@
 # Decisions — New Peng Hiang Neo-Heritage Rebuild
 
-> Living decision log. Each entry: Decision → Rationale → Trade-offs. Last updated: 2026-12-15 (Round 2).
+> Living decision log. Each entry: Decision → Rationale → Trade-offs. Last updated: 2026-12-16 (Round 2.1).
 
 ## D1 — Single-page, vanilla stack (no framework, no build step)
 - **Decision:** Hand-authored semantic HTML5 + modern CSS + vanilla JS. No React/Vue/Tailwind build.
@@ -112,10 +112,29 @@
   remains in the hero, footer and page title, and the emblem carries the nav. The fixed backdrop
   adds one compositor layer (negligible; it replaces the attachment-based repaint cost).
 
-## Status (Round 2 — 2026-12-15)
-- **COMPLETE.** All milestones M0–M7 in `progress.md` are done.
+## D14 — Root viewport clip + narrow-screen button wrap (Round 2.1, 2026-12-16)
+- **Decision:** Add `overflow-x: clip` to `html` (body keeps `overflow-x: hidden` as the fallback
+  path); let `.btn` labels wrap below 640px (`white-space: normal; max-width: 100%; text-align:
+  center`); give `.modal-actions` `flex-wrap: wrap`.
+- **Rationale:** User reported that in DevTools mobile mode "main page content doesn't scale to fit
+  page width". A CDP probe at true 375×812 emulation (touch, dpr 2) found the root cause: the
+  decorative `.glow-orb` (`right:-140px`) was the only *unclipped* page-level horizontal overflow,
+  stretching document scroll width to 515px; under mobile emulation the layout viewport/ICB stretches
+  to match (measured `innerWidth` 515 vs `clientWidth` 375), which pushed the fixed nav pill (~489px)
+  ~127px off the right screen edge. With the root clip: `innerWidth`=375, `docScroll`=375, nav pill
+  349px fits; re-verified clean at 360px and 768px. The corporate mailto CTA also measured 354px
+  against a 343px shell at 375px (OVER+28) — label wrapping brings it to 277px.
+- **Trade-offs:** `overflow-x: clip` on html is ignored by older browsers (<Chrome 90, <Safari 16);
+  body's `overflow-x: hidden` preserves the previous behaviour there. Longest CTAs wrap to two lines
+  on phones — a standard mobile pattern, and safer than font-metric-dependent one-line fit.
+
+## Status (Round 2.1 — 2026-12-16)
+- **COMPLETE.** All milestones M0–M7 (incl. Round 2.1) in `progress.md` are done.
 - Round 1 build held: single-page vanilla stack, 45 local assets, 0 external runtime references.
 - Round 2: brighter crimson palette shipped across tokens/components/placeholder SVG; mobile nav
   overflow fixed and verified by measurement (343/343px at 375px); offline audit re-run clean
   (33/33 refs, `node --check` 4/4); headless probe confirms bright tokens and fixed ambient layer
   apply with zero errors. `preview-mobile.png` added; `preview-desktop.png` refreshed.
+- Round 2.1: DevTools mobile-mode width-stretch root-caused via CDP emulation (decorative orb
+  overflow → ICB stretch) and fixed with a root `overflow-x: clip` + narrow-screen button wrapping;
+  verified at 360/375/768px; `preview-mobile.png` recaptured at true 375px (retina).

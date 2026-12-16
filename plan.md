@@ -1,6 +1,6 @@
 # Plan — New Peng Hiang "Neo-Heritage" Rebuild
 
-> Living document. Owner: lead agent. Last updated: 2026-12-15 (Round 2).
+> Living document. Owner: lead agent. Last updated: 2026-12-16 (Round 2.1).
 
 ## 1. Vision
 
@@ -127,3 +127,7 @@ made the site read dark and gloomy, and the floating nav pill overflowed on phon
 - **Re-verification:** `node --check` clean on all JS, offline audit 0 external refs / 33/33
   assets resolve, headless Chrome probe confirms nav fits (343/343) and bright tokens apply;
   `preview-mobile.png` captured and `preview-desktop.png` refreshed.
+- **Round 2.1 (2026-12-16):** DevTools mobile-mode report ("content doesn't scale to fit page
+  width") traced via CDP emulation to the glow-orb's 140px page-level overflow stretching the
+  emulated viewport/ICB (innerWidth 515 vs 375) — fixed with root `overflow-x: clip` plus
+  narrow-screen button-label wrapping; CDP-verified at 360/375/768px. See `decision.md` D14.

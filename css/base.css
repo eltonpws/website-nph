@@ -10,6 +10,13 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
   -webkit-text-size-adjust: 100%;
+  /* Hard-clip page-level horizontal overflow at the root. The decorative
+     .glow-orb intentionally bleeds ~140px past the right edge; without this
+     clip the document's scroll width grows, and mobile viewports (DevTools
+     device mode included) stretch the layout/ICB to match — pushing the
+     fixed nav pill off-screen. Older browsers fall back to body's
+     overflow-x: hidden. */
+  overflow-x: clip;
 }
 
 body {

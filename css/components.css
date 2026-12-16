@@ -1140,7 +1140,7 @@
 .modal-body p { color: var(--paper-dim); font-size: 0.92rem; }
 .modal-tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .modal-price { font-family: var(--font-display); font-size: 1.8rem; font-weight: 900; color: var(--gold-bright); }
-.modal-actions { display: flex; gap: 0.8rem; margin-top: auto; padding-top: 1rem; }
+.modal-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: auto; padding-top: 1rem; }
 .modal-close {
   position: absolute;
   top: 14px; right: 14px;
@@ -1221,6 +1221,10 @@
      (wordmark + actions measured 426px wide vs 343px available at 375px). */
   .nav-logo .wordmark { display: none; }
   .nav-logo img { height: 40px; }
+
+  /* Buttons: let long labels (e.g. the corporate mailto CTA, measured
+     354px vs a 343px shell) wrap instead of overflowing the page width. */
+  .btn { white-space: normal; max-width: 100%; text-align: center; }
 
   .product-grid { grid-template-columns: 1fr 1fr; gap: 0.8rem; }
   .p-body { padding: 0.85rem 0.9rem 1rem; }
